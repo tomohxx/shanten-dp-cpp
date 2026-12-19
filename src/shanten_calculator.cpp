@@ -130,10 +130,17 @@ namespace mahjong::experimental {
                    const std::array<int, NUM_TIDS + 1>& tile_limits)
     {
       static constexpr std::array<int, 13> t = {0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33};
+      static constexpr std::array<int, 21> u = {1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25};
       std::array<std::array<T, 2>, 14> table;
 
       std::fill(table[0].begin(), table[13].end(), T(MAX_SHT));
       table[0][0] = T(-1);
+
+      auto& current = table[0][0];
+
+      for (const int& tid : u) {
+        chmin(current, get_next_value(current, -hand[tid], tid));
+      }
 
       for (int n = 0; n < 13; ++n) {
         for (int pp = 0; pp <= std::min(tile_limits[t[n]] - 1, 1); ++pp) {

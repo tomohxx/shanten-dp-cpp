@@ -329,3 +329,21 @@ TEST(CalcShantenTest, DiscardsAndWaits)
   EXPECT_EQ(data->discards, 0b0010101'000000000'101011010'000000000);
   EXPECT_EQ(data->waits, 0b0000101'000000000'111111111'000000000);
 }
+
+TEST(CalcShantenTest, ThirteenOrphansDiscards)
+{
+  // 159m19p19s1234567z
+  std::array<int, NUM_TIDS> hand = {
+      1, 0, 0, 0, 1, 0, 0, 0, 1, // manzu
+      1, 0, 0, 0, 0, 0, 0, 0, 1, // pinzu
+      1, 0, 0, 0, 0, 0, 0, 0, 1, // souzu
+      1, 1, 1, 1, 1, 1, 1        // jihai
+  };
+
+  const auto data = calc_shanten2(hand, make_tile_limits(), 4, 4u, false, true);
+
+  ASSERT_TRUE(data.has_value());
+  EXPECT_EQ(data->shanten, 0);
+  EXPECT_EQ(data->discards, 0b0000000'000000000'000000000'000010000);
+  EXPECT_EQ(data->waits, 0b1111111'100000001'100000001'100000001);
+}
