@@ -21,13 +21,13 @@ target_include_directories(compile_settings INTERFACE
 add_library(shanten_calculator src/shanten_calculator.cpp)
 target_link_libraries(shanten_calculator compile_settings)
 
-install(TARGETS shanten_calculator compile_settings EXPORT MahjongExperimental
+install(TARGETS shanten_calculator compile_settings EXPORT ShantenDP
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/experimental
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/experimental)
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/mahjong DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(EXPORT MahjongExperimental
-  FILE MahjongExperimentalConfig.cmake
-  NAMESPACE MahjongExperimental::
+install(EXPORT ShantenDP
+  FILE ShantenDPConfig.cmake
+  NAMESPACE ShantenDP::
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/mahjong)
 
 if(GTest_FOUND)

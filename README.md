@@ -54,10 +54,10 @@ For examples, see [tests/shanten_calculator_test.cpp](tests/shanten_calculator_t
 Using the installed library from another CMake project:
 
 ```cmake
-find_package(MahjongExperimental REQUIRED)
+find_package(ShantenDP REQUIRED)
 
 add_executable(main main.cpp)
-target_link_libraries(main PRIVATE MahjongExperimental::shanten_calculator)
+target_link_libraries(main PRIVATE ShantenDP::shanten_calculator)
 ```
 
 ## References
